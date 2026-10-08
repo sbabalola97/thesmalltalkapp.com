@@ -68,9 +68,6 @@ def main() -> None:
 <title>Privacy · Small Talk</title>
 <meta name="description" content="Privacy policy for the Small Talk prototype beta, from Small Talk Technologies Inc.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0..100,0..1&family=Manrope:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
