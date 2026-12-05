@@ -3,43 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Small Talk</title>
-<meta name="description" content="Small Talk, from Small Talk Technologies Inc. Coming soon.">
+<title>Small Talk · Hear someone before you see them</title>
+<meta name="description" content="Small Talk is a dating app where you hear someone before you see them. Launching in New York on January 15. Join the waitlist.">
 <meta property="og:title" content="Small Talk">
-<meta property="og:description" content="Hear someone before you see them. Coming soon.">
+<meta property="og:description" content="Hear someone before you see them. Launching in New York on January 15. Join the waitlist.">
 <meta property="og:url" content="https://thesmalltalkapp.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FAF9FD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1D1924" media="(prefers-color-scheme: dark)">
+<meta property="og:image" content="https://thesmalltalkapp.com/img/discover.webp">
+<meta name="theme-color" content="#151318">
+<!-- Waitlist backend: the production Supabase project's URL and publishable key, both public by design.
+     Left empty, the form runs in preview mode and sends nothing. -->
+<meta name="st-waitlist-url" content="https://hphhaseblkfagxvxltma.supabase.co">
+<meta name="st-waitlist-key" content="sb_publishable_PGnwbHtvh1UHCzAZX3_aZQ_-qSjYbTH">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script src="waitlist.js" defer></script>
 </head>
-<body>
-<div class="wrap">
-  <header class="site">
-    <a class="wordmark" href="/">small talk.</a>
-    <span class="pill">Coming soon</span>
-  </header>
+<body class="home">
 
-  <main>
-    <section class="hero hero-min" aria-labelledby="hero-title">
-      <h1 id="hero-title">Hear someone before you see them.</h1>
-      <div class="bars bars-min" aria-hidden="true">
-        <i style="height:28%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:40%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:34%"></i><i style="height:70%"></i><i style="height:96%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:30%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:48%"></i><i style="height:72%"></i>
-      </div>
-      <p class="soon"><b>Coming soon.</b></p>
-    </section>
+<div class="night">
+  <div class="wrap">
+    <header class="site">
+      <a class="wordmark" href="/">small talk<span class="dot">.</span></a>
+      <a class="btn btn-ghost" href="#waitlist">Join the waitlist</a>
+    </header>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Say hello</h2>
-      <p><a href="mailto:team@thesmalltalkapp.com">team@thesmalltalkapp.com</a></p>
-    </section>
-  </main>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Launching in New York on January 15</p>
+          <h1 id="hero-title">Hear someone before you see them.</h1>
+          <p class="lede">Small Talk is a dating app where you fall for a voice first. Photos stay hidden until you both choose to see each other.</p>
 
-  <footer class="site">
-    <span>© 2026 Small Talk Technologies Inc.</span>
-    <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="mailto:team@thesmalltalkapp.com">Contact</a></nav>
-  </footer>
+          <form class="join" id="waitlist" data-waitlist method="post" novalidate>
+            <div class="fields">
+              <div class="field full">
+                <label for="h-email">Email</label>
+                <input id="h-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="254">
+              </div>
+              <div class="field">
+                <label for="h-city">Your city</label>
+                <input id="h-city" name="city" type="text" autocomplete="address-level2" placeholder="Brooklyn" required maxlength="80">
+              </div>
+              <div class="field">
+                <label for="h-country">Country</label>
+                <select id="h-country" name="country" autocomplete="country" required data-countries></select>
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="st_trap" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label></div>
+            <div class="row">
+              <button class="btn btn-cream" type="submit">Join the waitlist</button>
+              <label class="check"><input type="checkbox" name="adult" required> I’m 18 or older</label>
+            </div>
+            <p class="err" role="alert" aria-live="assertive"></p>
+            <p class="fine">We use your email and city only to tell you when Small Talk opens near you. <a href="privacy.html">Privacy</a></p>
+          </form>
+          <div class="joined" role="status" aria-live="polite" tabindex="-1"></div>
+          <noscript><p class="fine" style="color:var(--cream-2)">To join the waitlist, email <a href="mailto:team@thesmalltalkapp.com?subject=Waitlist">team@thesmalltalkapp.com</a> with your city.</p></noscript>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="card c1"></div>
+          <div class="card c2"></div>
+          <img class="phone" src="img/discover.webp" width="780" height="1688" alt="">
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
+
+<div class="day">
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="h2" id="how-title">Hear first. See each other when you both choose.</h2>
+      <p class="sub">In light or dark, whichever you like.</p>
+      <div class="steps">
+        <div class="step">
+          <img class="shot" src="img/discover-light.webp" width="780" height="1688" loading="lazy" alt="Discover in light mode: Rachel’s voice answer playing on her apricot card, with like and pass">
+          <span class="n">01</span>
+          <h3>Listen.</h3>
+          <p>Swipe on how someone sounds: their voice, their answers, the way they laugh.</p>
+        </div>
+        <div class="step">
+          <img class="shot" src="img/conversation-light.webp" width="780" height="1688" loading="lazy" alt="A conversation in light mode: voice notes, each in the color of the person who sent it">
+          <span class="n">02</span>
+          <h3>Talk.</h3>
+          <p>Voice notes only. No typing, no photos, no one sliding in with a picture.</p>
+        </div>
+        <div class="step">
+          <img class="shot" src="img/reveal.webp" width="780" height="1688" loading="lazy" alt="The reveal in dark mode: Rachel’s card turns over to show her first photo">
+          <span class="n">03</span>
+          <h3>Reveal.</h3>
+          <p>When you’re both ready, you see each other at the same moment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="night">
+  <section class="section" aria-labelledby="bet-title">
+    <div class="wrap bet">
+      <div>
+        <p class="kicker">Our bet</p>
+        <h2 id="bet-title">Invisible<br>Attraction.</h2>
+        <p class="sub">People can be drawn to someone before they ever see them. On Small Talk, nobody gets judged on a face in a tenth of a second.</p>
+        <div class="stat"><b>0.1s</b><span>is all it takes to judge a face. We’d rather you took a little longer.</span></div>
+      </div>
+      <img class="shot" src="img/hear-more.webp" width="780" height="1688" loading="lazy" alt="Hear more of Rachel: her voice answers, her intro and a few details, with no photos">
+    </div>
+  </section>
+</div>
+
+<div class="day">
+  <section class="section" aria-labelledby="closer-title">
+    <div class="wrap closer">
+      <div>
+        <p class="kicker">Progressive intimacy</p>
+        <h2 class="h2" id="closer-title">Closeness is earned.</h2>
+        <p class="sub">Only real listening fills the bar between you. Nobody can skip ahead, and the reveal is never for sale.</p>
+        <div class="ladder">
+          <div class="rung"><i>1</i><div><b>Voice notes</b><span>Get to know how they think, and how they sound.</span></div></div>
+          <div class="rung"><i>2</i><div><b>Calls</b><span>Open partway up the bar, once you’ve really listened.</span></div></div>
+          <div class="rung"><i>3</i><div><b>The reveal</b><span>Both of you tap Ready. Then you see each other.</span></div></div>
+        </div>
+      </div>
+      <div class="duo">
+        <img class="shot" src="img/closer-light.webp" width="780" height="1688" loading="lazy" alt="Progressive intimacy in light mode: you and Rachel, voice notes done, calls open, the reveal next">
+        <img class="shot" src="img/color.webp" width="780" height="1688" loading="lazy" alt="Setup in dark mode: picking your color, with a live preview of your card">
+      </div>
+    </div>
+  </section>
+
+  <section class="colors" aria-labelledby="colors-title">
+    <div class="wrap">
+      <p class="kicker">Your color</p>
+      <h2 class="h2" id="colors-title">Until the reveal, your color is how people see you.</h2>
+      <div class="swatches" aria-hidden="true">
+        <div class="sw apricot">Apricot<small>warm</small></div>
+        <div class="sw lilac">Lilac<small>dreamy</small></div>
+        <div class="sw rose">Rose<small>romantic</small></div>
+        <div class="sw sage">Sage<small>grounded</small></div>
+        <div class="sw sky">Sky<small>easy</small></div>
+        <div class="sw butter">Butter<small>sunny</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <p class="kicker">Safety</p>
+      <h2 class="h2" id="safety-title">Safe by design.</h2>
+      <div class="grid3">
+        <div>
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
+          <h3>A real person checks.</h3>
+          <p>Every new member’s photos are reviewed by a person before anyone can hear them.</p>
+        </div>
+        <div>
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
+          <h3>Voice only.</h3>
+          <p>Every message is a voice note, and nobody can send you a photo.</p>
+        </div>
+        <div>
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Seen when you’re ready.</h3>
+          <p>No match sees your photos until you both choose. We never keep your exact location.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="night">
+  <section class="section" id="join" aria-labelledby="join-title">
+    <div class="wrap cities">
+      <div>
+        <p class="kicker">Not in New York?</p>
+        <h2 class="h2" id="join-title">New York first. Your city next.</h2>
+        <p class="sub">We open in New York on January 15. Wherever you are, request Small Talk for your city. The cities with the most requests get it next.</p>
+        <div class="route" aria-label="Where we’re headed">
+          <span class="now">New York · Jan 15</span><span>Los Angeles</span><span>Miami</span><span>San Francisco</span><span>Atlanta</span><span>Chicago</span><span>Washington, DC</span><span>London</span><span>Paris</span><span>Sydney</span><span>Your city?</span>
+        </div>
+      </div>
+      <div>
+        <form class="join" data-waitlist data-kind="request" method="post" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="j-city">Your city</label>
+              <input id="j-city" name="city" type="text" autocomplete="address-level2" placeholder="Chicago" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="j-country">Country</label>
+              <select id="j-country" name="country" autocomplete="country" required data-countries></select>
+            </div>
+            <div class="field full">
+              <label for="j-email">Email</label>
+              <input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="254">
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="st_trap" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label></div>
+          <div class="row">
+            <button class="btn btn-cream" type="submit">Request my city</button>
+            <label class="check"><input type="checkbox" name="adult" required> I’m 18 or older</label>
+          </div>
+          <p class="err" role="alert" aria-live="assertive"></p>
+          <p class="fine">We’ll email you when Small Talk opens in your city, and only for that. <a href="privacy.html">Privacy</a></p>
+        </form>
+        <div class="joined lilac" role="status" aria-live="polite" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="site">
+      <span>© 2026 Small Talk Technologies Inc.</span>
+      <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="mailto:team@thesmalltalkapp.com">team@thesmalltalkapp.com</a></nav>
+    </footer>
+  </div>
+</div>
+
 </body>
 </html>

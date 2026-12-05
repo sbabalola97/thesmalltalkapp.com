@@ -73,7 +73,7 @@ def main() -> None:
 <body>
 <div class="wrap">
   <header class="site">
-    <a class="wordmark" href="/">small talk.</a>
+    <a class="wordmark" href="/">small talk<span class="dot">.</span></a>
     <a class="back" href="/">Home</a>
   </header>
   <main class="doc">
