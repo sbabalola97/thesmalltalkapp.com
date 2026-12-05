@@ -136,7 +136,7 @@ footer.site a:hover{color:var(--text)}
 /* How it works */
 .steps{display:grid;gap:56px;margin-top:72px}
 @media (min-width:860px){ .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px} }
-.step .shot{border-radius:40px;max-width:300px;margin:0 auto;box-shadow:0 30px 70px rgba(18,16,20,.18),0 0 0 1px rgba(18,16,20,.06)}
+.step .shot{border-radius:40px;max-width:min(300px,100%);margin:0 auto;box-shadow:0 30px 70px rgba(18,16,20,.18),0 0 0 1px rgba(18,16,20,.06)}
 .step h3{margin:32px 0 0;font-size:30px;line-height:1;letter-spacing:-.035em;font-weight:700;text-align:center}
 .step p{margin:10px auto 0;max-width:28ch;text-align:center;font-size:17px;color:var(--ink-2)}
 .step .n{display:block;text-align:center;margin-top:28px;font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -149,13 +149,14 @@ footer.site a:hover{color:var(--text)}
 .bet .stat{display:flex;align-items:baseline;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--cream-3)}
 .bet .stat b{font-size:56px;font-weight:700;letter-spacing:-.045em;line-height:1}
 .bet .stat span{font-size:16px;color:var(--cream-2);max-width:30ch}
-.bet .shot{border-radius:44px;max-width:320px;justify-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 110px rgba(245,176,98,.16),0 20px 50px rgba(0,0,0,.5)}
+.bet .shot{border-radius:44px;max-width:min(320px,100%);justify-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 110px rgba(245,176,98,.16),0 20px 50px rgba(0,0,0,.5)}
 
-/* Closeness */
+/* Closeness: the text and the ladder, then the progressive intimacy screen in its own column */
 .closer{display:grid;gap:64px;align-items:center}
-@media (min-width:1140px){ .closer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px} }
+@media (min-width:960px){ .closer{grid-template-columns:minmax(0,1fr) 360px} }
+@media (min-width:1140px){ .closer{gap:80px} }
 .ladder{display:grid;gap:12px;margin-top:40px;max-width:560px}
-@media (min-width:700px) and (max-width:1139px){
+@media (min-width:700px) and (max-width:959px){
   .ladder{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
   .ladder .rung{flex-direction:column;align-items:flex-start;padding:22px}
 }
@@ -166,15 +167,27 @@ footer.site a:hover{color:var(--text)}
 .rung:nth-child(1) i{background:var(--apricot);color:var(--apricot-ink)}
 .rung:nth-child(2) i{background:var(--lilac);color:var(--lilac-ink)}
 .rung:nth-child(3) i{background:var(--rose);color:var(--rose-ink)}
-.duo{display:flex;justify-content:center;gap:24px;max-width:640px;width:100%;justify-self:center}
-.duo .shot{width:48%;max-width:290px;border-radius:40px;box-shadow:0 30px 70px rgba(18,16,20,.18),0 0 0 1px rgba(18,16,20,.06)}
-.duo .shot:nth-child(2){margin-top:72px}
 
-/* Colors */
+/* The app screens in the closeness and color sections: centered under the text on phones, their own column on wide screens */
+.closer .shot,.palette .shot{width:100%;justify-self:center;border-radius:12.8%/5.9%;box-shadow:0 30px 70px rgba(18,16,20,.18),0 0 0 1px rgba(18,16,20,.06)}
+.closer .shot{max-width:340px}
+.palette .shot{max-width:300px;margin-top:56px}
+@media (min-width:960px){ .closer .shot,.palette .shot{max-width:none} }
+
+/* Colors: the heading, the color screen, then the swatches. On wide screens the screen sits beside the heading and swatches. */
 .colors{padding-block:0 120px}
+.palette{display:grid}
 .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
-@media (min-width:860px){ .swatches{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (min-width:860px) and (max-width:959px){ .swatches{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (min-width:960px){
+  .palette{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:1fr auto auto 1fr;grid-template-areas:". shot" "head shot" "sw shot" ". shot";column-gap:64px}
+  .palette .head{grid-area:head}
+  .palette .shot{grid-area:shot;align-self:center;margin-top:0}
+  .palette .swatches{grid-area:sw;max-width:580px}
+}
+@media (min-width:1140px){ .palette{column-gap:80px} }
 .sw{aspect-ratio:3/4;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:20px;letter-spacing:-.4px;transition:transform .25s ease}
+@media (max-width:359px){ .sw{padding:14px;font-size:18px} }
 .sw small{display:block;font-size:13px;font-weight:500;letter-spacing:0;opacity:.72;margin-top:2px}
 .sw:hover{transform:translateY(-6px) rotate(-1deg)}
 .sw.apricot{background:var(--apricot);color:var(--apricot-ink)}
