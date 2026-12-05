@@ -149,7 +149,7 @@ footer.site a:hover{color:var(--text)}
 .bet .stat{display:flex;align-items:baseline;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--cream-3)}
 .bet .stat b{font-size:56px;font-weight:700;letter-spacing:-.045em;line-height:1}
 .bet .stat span{font-size:16px;color:var(--cream-2);max-width:30ch}
-.bet .shot{border-radius:44px;max-width:min(320px,100%);justify-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 110px rgba(245,176,98,.16),0 20px 50px rgba(0,0,0,.5)}
+.bet .shot{border-radius:10.4%/4.86%;max-width:min(320px,100%);justify-self:center;box-shadow:0 40px 110px rgba(245,176,98,.16),0 20px 50px rgba(0,0,0,.5)}
 
 /* Closeness: the text and the ladder, then the progressive intimacy screen in its own column */
 .closer{display:grid;gap:64px;align-items:center}
@@ -189,7 +189,19 @@ footer.site a:hover{color:var(--text)}
 .sw{aspect-ratio:3/4;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:20px;letter-spacing:-.4px;transition:transform .25s ease}
 @media (max-width:359px){ .sw{padding:14px;font-size:18px} }
 .sw small{display:block;font-size:13px;font-weight:500;letter-spacing:0;opacity:.72;margin-top:2px}
-.sw:hover{transform:translateY(-6px) rotate(-1deg)}
+@media (hover:hover){ .sw:hover{transform:translateY(-6px) rotate(-1deg)} }
+/* Phones have no hover: the cards lift one after another as they come into view, and a tap lifts one (motion.js). */
+@media (hover:none){ .sw{cursor:pointer;-webkit-tap-highlight-color:transparent} }
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .swatches.wave .sw{animation:sw-wave .9s cubic-bezier(.3,.7,.3,1) backwards}
+  .swatches.wave .sw:nth-child(2){animation-delay:.08s}
+  .swatches.wave .sw:nth-child(3){animation-delay:.16s}
+  .swatches.wave .sw:nth-child(4){animation-delay:.24s}
+  .swatches.wave .sw:nth-child(5){animation-delay:.32s}
+  .swatches.wave .sw:nth-child(6){animation-delay:.4s}
+  .sw.up{transform:translateY(-8px) rotate(-1.5deg)}
+  @keyframes sw-wave{0%,100%{transform:none}45%{transform:translateY(-8px) rotate(-1.5deg)}}
+}
 .sw.apricot{background:var(--apricot);color:var(--apricot-ink)}
 .sw.lilac{background:var(--lilac);color:var(--lilac-ink)}
 .sw.rose{background:var(--rose);color:var(--rose-ink)}

@@ -67,8 +67,10 @@ def main() -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy · Small Talk</title>
 <meta name="description" content="Privacy policy for the Small Talk prototype beta, from Small Talk Technologies Inc.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="img/favicon-96.png?v=3" type="image/png" sizes="96x96">
+<link rel="icon" href="img/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <div class="wrap">
